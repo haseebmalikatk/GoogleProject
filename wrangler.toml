@@ -1,0 +1,34 @@
+name = "fieldedit-api"
+main = "worker/index.ts"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Cloudflare Pages project name for the frontend SPA
+pages_build_output_dir = "dist"
+
+# Worker route — replace with your custom domain when deploying to production
+# routes = [
+#   { pattern = "api.fieldedit.app/*", zone_name = "fieldedit.app" }
+# ]
+
+[vars]
+# Locked CORS origin matching your Cloudflare Pages deployment URL
+ALLOWED_ORIGIN = "https://fieldedit-web.pages.dev"
+PAGES_PROJECT_NAME = "fieldedit-web"
+
+# R2 bucket for temporary original uploads and edited PNG outputs
+# Configure a 24-hour object expiration lifecycle rule via:
+#   wrangler r2 bucket lifecycle add fieldedit-docs --expire-days 1
+[[r2_buckets]]
+binding = "DOCS"
+bucket_name = "fieldedit-docs"
+preview_bucket_name = "fieldedit-docs-preview"
+
+# Durable Object for per-IP rate limiting (20 extract + 10 apply per hour)
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiterDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiterDO"]

@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars for local `wrangler dev` development.
+# Never commit .dev.vars. In production, set GEMINI_API_KEY with:
+#   wrangler secret put GEMINI_API_KEY
+GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+ALLOWED_ORIGIN="http://localhost:3000"
